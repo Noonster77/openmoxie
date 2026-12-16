@@ -53,6 +53,8 @@ Conversation and homework token budgets are editable in **Advanced → Single pr
 
 ## Troubleshooting
 
+- After a Docker Desktop update, run the Windows launcher again. Build and start now wait up to two minutes for Docker's engine to become ready. The server's Docker health status checks both the web service and its MQTT connection; Moxie can be asleep while the server is healthy.
+- If the dashboard loads but Moxie stays offline, run `ensure-openmoxie-address.bat`. A changed PC address updates the saved Migration QR. Open `http://localhost:8001/hive/endpoint/` and show the new QR to Moxie. Reserve the PC's LAN address in your router's DHCP settings to avoid repeating this after a restart. Docker's automatic container restart does not run the Windows address check.
 - “Command sent” means MQTT accepted the publish. “Robot confirmed” means a later robot state matched the command.
 - If Moxie remains asleep while connected, inspect the live technical details for Wi-Fi app restarts or disconnects, then cold-start the robot.
 - If chat fails but trivia works, test the selected AI provider. Trivia and family jokes do not require an AI API.

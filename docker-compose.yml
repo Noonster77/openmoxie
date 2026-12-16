@@ -32,6 +32,12 @@ services:
       - "8001:8000"
     volumes:
       - ./local/work:/app/site/work
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import json, urllib.request; status = json.load(urllib.request.urlopen('http://127.0.0.1:8000/hive/connection_status', timeout=5)); raise SystemExit(0 if status.get('broker_connected') else 1)"]
+      interval: 15s
+      timeout: 8s
+      start_period: 120s
+      retries: 3
     depends_on:
       mqtt:
         condition: service_started

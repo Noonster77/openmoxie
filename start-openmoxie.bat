@@ -62,15 +62,8 @@ pause
 exit /b 1
 
 :check_docker
-where docker >nul 2>nul
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0ensure-docker-ready.ps1"
 if errorlevel 1 (
-    echo Docker was not found. Start Docker Desktop, then run this file again.
-    pause
-    exit /b 1
-)
-docker info >nul 2>nul
-if errorlevel 1 (
-    echo Docker Desktop is not ready. Start it and wait for the engine to finish loading.
     pause
     exit /b 1
 )
